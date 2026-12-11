@@ -4002,12 +4002,13 @@ impl<'nvml> Device<'nvml> {
         let sym = nvml_sym(self.nvml.lib.nvmlDeviceGetSupportedGraphicsClocks.as_ref())?;
 
         unsafe {
-            nvml_try_count(sym(
-                self.device,
-                for_mem_clock,
-                &mut count,
-                items.as_mut_ptr(),
-            ))?;
+            match sym(self.device, for_mem_clock, &mut count, items.as_mut_ptr()) {
+                // count is now the size that is required. Return it in the error.
+                nvmlReturn_enum_NVML_ERROR_INSUFFICIENT_SIZE => {
+                    return Err(NvmlError::InsufficientSize(Some(count as usize)))
+                }
+                value => nvml_try(value)?,
+            }
         }
 
         items.truncate(count as usize);
@@ -7741,9 +7742,19 @@ mod test {
     #[ignore = "my machine does not support this call"]
     fn supported_graphics_clocks() {
         let nvml = nvml();
-        #[allow(unused_variables)]
         test_with_device(3, &nvml, |device| {
-            let supported = device.supported_graphics_clocks(810)?;
+            // A list can be longer than the 128 entries the first call allows,
+            // a zero is an entry that NVML did not fill.
+            for mem_clock in device.supported_memory_clocks()? {
+                let supported = device.supported_graphics_clocks(mem_clock)?;
+
+                assert!(
+                    !supported.contains(&0),
+                    "{} clocks for memory clock {mem_clock}, some of them unfilled",
+                    supported.len()
+                );
+            }
+
             Ok(())
         })
     }
