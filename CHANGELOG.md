@@ -21,6 +21,7 @@ This file describes the changes / additions / fixes between wrapper releases, tr
 ### Documentation
 
 * `Device::set_fan_speed()`, `Device::set_default_fan_speed()` and `Device::set_fan_control_policy()` state that they require root/admin permissions and list `NoPermission` among their errors; the NVML header lists `NoPermission` for none of the three (#64)
+* `Device::running_compute_processes()`, `Device::running_compute_processes_count()` and their `_v2` variants note that on Windows with a WDDM driver they also return processes that `nvidia-smi` shows as type `C+G`; the NVML header says graphics applications are not listed (#153)
 
 ### Internal
 

@@ -621,6 +621,11 @@ impl<'nvml> Device<'nvml> {
     with an active context). Graphics applications (OpenGL, DirectX) won't be listed by this
     function.
 
+    On Windows with a WDDM driver, processes that `nvidia-smi` shows as type `C+G`, such as
+    `explorer.exe` or a web browser, are listed by this function as well, with
+    `used_gpu_memory` set to
+    [`UsedGpuMemory::Unavailable`](crate::enums::device::UsedGpuMemory::Unavailable).
+
     # Errors
 
     * `Uninitialized`, if the library has not been successfully initialized
@@ -720,6 +725,9 @@ impl<'nvml> Device<'nvml> {
     with an active context). Graphics applications (OpenGL, DirectX) won't be counted by this
     function.
 
+    On Windows with a WDDM driver, processes that `nvidia-smi` shows as type `C+G`, such as
+    `explorer.exe` or a web browser, are counted by this function as well.
+
     # Errors
 
     * `Uninitialized`, if the library has not been successfully initialized
@@ -756,6 +764,11 @@ impl<'nvml> Device<'nvml> {
     This only returns information about running compute processes (such as a CUDA application
     with an active context). Graphics applications (OpenGL, DirectX) won't be listed by this
     function.
+
+    On Windows with a WDDM driver, processes that `nvidia-smi` shows as type `C+G`, such as
+    `explorer.exe` or a web browser, are listed by this function as well, with
+    `used_gpu_memory` set to
+    [`UsedGpuMemory::Unavailable`](crate::enums::device::UsedGpuMemory::Unavailable).
 
     # Errors
 
@@ -798,6 +811,9 @@ impl<'nvml> Device<'nvml> {
     This only returns the count of running compute processes (such as a CUDA application
     with an active context). Graphics applications (OpenGL, DirectX) won't be counted by this
     function.
+
+    On Windows with a WDDM driver, processes that `nvidia-smi` shows as type `C+G`, such as
+    `explorer.exe` or a web browser, are counted by this function as well.
 
     # Errors
 
