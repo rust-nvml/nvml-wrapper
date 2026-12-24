@@ -3167,6 +3167,18 @@ typedef nvmlSystemEventSetWaitRequest_v1_t nvmlSystemEventSetWaitRequest_t;
  */
 #define nvmlClocksEventReasonDisplayClockSetting       0x0000000000000100LL
 
+/** Board limit
+ *
+ * The board limit (operating) policy is currently limiting the GPU clocks.
+ */
+#define nvmlClocksEventReasonBoardLimit                0x0000000000000200LL
+
+/** Reliability
+ *
+ * The reliability policy is currently limiting the GPU clocks.
+ */
+#define nvmlClocksEventReasonReliability               0x0000000000000400LL
+
 /** Bit mask representing no clocks throttling
  *
  * Clocks are as high as possible.
@@ -3186,6 +3198,8 @@ typedef nvmlSystemEventSetWaitRequest_v1_t nvmlSystemEventSetWaitRequest_t;
       | nvmlClocksThrottleReasonHwThermalSlowdown                 \
       | nvmlClocksThrottleReasonHwPowerBrakeSlowdown              \
       | nvmlClocksEventReasonDisplayClockSetting               \
+      | nvmlClocksEventReasonBoardLimit                        \
+      | nvmlClocksEventReasonReliability                       \
 )
 
 /**

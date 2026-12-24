@@ -4,6 +4,10 @@ This file describes the changes / additions / fixes between bindings releases.
 
 ## Unreleased
 
+### Added
+
+* `nvmlClocksEventReasonBoardLimit` and `nvmlClocksEventReasonReliability` (#155)
+
 ### Rust Version Support
 
 The MSRV of this release is 1.71.0. This is needed for `libloading` 0.8.9, the minimum version this release depends on (#146).

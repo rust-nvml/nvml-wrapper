@@ -12,6 +12,7 @@ This file describes the changes / additions / fixes between wrapper releases, tr
 ### Added
 
 * `ScopeId` and `FieldValueRequest` in `structs::device`, for querying scoped fields such as per-link NVLink counters and module-scope power (#55)
+* `ThrottleReasons::BOARD_LIMIT` and `ThrottleReasons::RELIABILITY` (#155)
 
 ### Fixed
 

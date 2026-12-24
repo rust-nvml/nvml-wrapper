@@ -68,6 +68,10 @@ bitflags! {
         const HW_POWER_BRAKE_SLOWDOWN     = nvmlClocksThrottleReasonHwPowerBrakeSlowdown as u64;
         /// GPU clocks are limited by the current setting of display clocks.
         const DISPLAY_CLOCK_SETTING       = nvmlClocksThrottleReasonDisplayClockSetting as u64;
+        /// Clocks are being reduced because the board-level voltage limit is being enforced (vOp).
+        const BOARD_LIMIT                 = nvmlClocksEventReasonBoardLimit as u64;
+        /// Clocks are being lowered to ensure part lifetime reliability projections (vRel).
+        const RELIABILITY                 = nvmlClocksEventReasonReliability as u64;
         /// Clocks are as high as possible and are not being throttled.
         const NONE                        = nvmlClocksThrottleReasonNone as u64;
     }
