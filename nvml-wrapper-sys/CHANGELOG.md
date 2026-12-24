@@ -6,7 +6,7 @@ This file describes the changes / additions / fixes between bindings releases.
 
 ### Added
 
-* `nvmlClocksEventReasonBoardLimit` and `nvmlClocksEventReasonReliability`, introduced in NVML 615 (#155)
+* `nvmlClocksEventReasonBoardLimit` and `nvmlClocksEventReasonReliability` (#155)
 
 ### Rust Version Support
 

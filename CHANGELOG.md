@@ -12,7 +12,7 @@ This file describes the changes / additions / fixes between wrapper releases, tr
 ### Added
 
 * `ScopeId` and `FieldValueRequest` in `structs::device`, for querying scoped fields such as per-link NVLink counters and module-scope power (#55)
-* `ThrottleReasons::BOARD_LIMIT` and `ThrottleReasons::RELIABILITY`, reported by driver version 615 and later. `Device::current_throttle_reasons()` and `Device::supported_throttle_reasons()` previously dropped these bits, and their `_strict` variants returned `IncorrectBits` (#155)
+* `ThrottleReasons::BOARD_LIMIT` and `ThrottleReasons::RELIABILITY` (#155)
 
 ### Fixed
 
